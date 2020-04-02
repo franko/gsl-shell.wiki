@@ -39,7 +39,7 @@ Manage a FXMainWindow that contains a LuaConsole Window. this latter it is a Not
 
 Inherits from FXPacker.
 
-## Other
+### gsl_shell_thread
 
 gsl_shell_threads inherits from gsl_shell. Add methods to execute the gsl_shell state in a separate thread. Overrides the methods before_eval(), restart_callback(), quit_callback().
 
@@ -54,3 +54,13 @@ The method run() execute a loop:
 Overall the system uses locks to synchronize the gsl_shell thread with the main thread performing the request.
 
 There are some "special" requests: exit and restart.
+
+### gsl_shell
+
+Class defined in files gsl_shell_interp.h/cpp: should be FIXED.
+
+Inherits from gsl_shell_state. This latter is simply a struct with a lua_State and two mutex to protect execution and shutdown.
+
+The class gsl_shell have virtual methods init() and close() and non-virtual exec() and interrupt().
+
+The code invoked from gsl_shell_state is gsl_shell_open() on init(), gsl_shell_init() on constructor and gsl_shell_free() on destructor.
