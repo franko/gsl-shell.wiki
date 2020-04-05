@@ -18,7 +18,7 @@ The files gsl_shell_inter.h and .cpp implements the class gsl_shell. What is don
 - take care of errors and print them of the screen
 - manage incomplete inputs to offer continuation
 
-## More in detail
+### More in detail
 
 Initialization happens through the gsl_shell::init() method that calls gsl_shell_open() than execure via lua cpcall the pinit function and finally calls elem::LuaOpenLibrary() to load the elementary plot library.
 
